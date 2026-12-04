@@ -106,11 +106,19 @@ recommendation — the memo says so on every page.
 
 ## Screenshots
 
-<!-- TODO: add 2–4 screenshots / GIFs after the demo recording -->
-<!-- 1. docs/screenshots/cli-memo.png — CLI run + memo excerpt -->
-<!-- 2. docs/screenshots/dashboard.png — leaderboard dashboard -->
-<!-- 3. docs/screenshots/memo-page.png — per-token memo page -->
-<!-- 4. docs/screenshots/flags.png — red-flag section (mint authority active) -->
+![CLI run](docs/screenshots/cli-memo.png)
+*CLI run: `node cli.js BONK` → Score 84/100 (LOW risk).*
+
+![Leaderboard dashboard](docs/screenshots/dashboard.png)
+*Leaderboard dashboard: 10-token watchlist with price, 24h change, liquidity, FDV, score and risk band.*
+
+![Per-token memo](docs/screenshots/memo-page.png)
+*Per-token memo page (BONK): 84/100 LOW RISK, verdict, and a key-metrics table with sources.*
+
+![Security flags](docs/screenshots/flags.png)
+*Security flags: mint and freeze authorities REVOKED, with the score breakdown (63/75 → 84/100).*
+
+[Watch the demo video (39s)](docs/demo.mp4)
 
 ## Architecture
 
