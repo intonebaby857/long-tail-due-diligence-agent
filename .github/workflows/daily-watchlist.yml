@@ -1,0 +1,42 @@
+# Daily watchlist run: re-analyzes the sample watchlist and commits the
+# updated leaderboard + memos + dashboard to main.
+#
+# Secrets (Settings -> Secrets and variables -> Actions) — all optional:
+#   COINGECKO_API_KEY       CoinGecko API key (Demo or Pro). Without it the
+#                           agent uses public endpoints and throttles itself.
+#   COINGECKO_API_KEY_TYPE  demo | pro (defaults to demo)
+#   SOLANA_RPC_URL          Dedicated Solana RPC URL (strongly recommended:
+#                           the public endpoint rate-limits holder data).
+# NEVER put a real key in this file or anywhere else in the repo.
+name: Daily watchlist
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # daily 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  watchlist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run watchlist
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_API_KEY_TYPE: ${{ secrets.COINGECKO_API_KEY_TYPE }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        run: node cli.js --watchlist data/watchlist.sample.json
+      - name: Commit updated board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # out/ is gitignored (local runs) — force-add it so the board is visible in the repo
+          git add -f out/
+          git diff --cached --quiet || git commit -m "Daily watchlist board $(date -u +%Y-%m-%d)"
+          git push
