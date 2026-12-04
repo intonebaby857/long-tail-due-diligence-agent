@@ -5,7 +5,7 @@
 // `missing` and shown as "unavailable" — never invented.
 
 import { sleep } from './http.js';
-import { parseMintAuthorities, base58Encode } from './solana.js';
+import { parseMintAuthorities } from './solana.js';
 
 const BASE58_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -195,13 +195,13 @@ export async function analyzeToken(input, clients) {
       report.authorities = {
         available: true,
         mintRevoked: !parsed.mintAuthorityPresent,
-        mintAuthority: parsed.mintAuthorityPresent
-          ? base58Encode(Buffer.from(parsed.mintAuthority, 'hex'))
-          : null,
+        // parseMintAuthorities already returns base58 strings — do NOT
+        // re-encode them (Buffer.from(addr, 'hex') destroys a base58
+        // address: it stops at the first non-hex char, e.g. 'Dez...' ->
+        // 1 byte 0xDE -> "4q").
+        mintAuthority: parsed.mintAuthorityPresent ? parsed.mintAuthority : null,
         freezeRevoked: !parsed.freezeAuthorityPresent,
-        freezeAuthority: parsed.freezeAuthorityPresent
-          ? base58Encode(Buffer.from(parsed.freezeAuthority, 'hex'))
-          : null,
+        freezeAuthority: parsed.freezeAuthorityPresent ? parsed.freezeAuthority : null,
       };
       report.sources.authorities =
         'Solana RPC getAccountInfo (mint account, parsed on-chain)';

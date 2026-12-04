@@ -81,10 +81,15 @@ function pageShell(title, body) {
 
 export function memoPageHtml(report, score, memoMd) {
   const bandClass = score.band.toLowerCase();
+  const bandText = score.bandLabel || score.band;
+  const comp = score.completeness;
+  const compNote = comp
+    ? `<span class="muted"> · 数据完整度 ${comp.available}/${comp.total}${comp.missing.length ? `（缺：${escHtml(comp.missing.join('、'))}）` : ''}</span>`
+    : '';
   const header = `<p><a href="../index.html">← Leaderboard</a></p>
 <div class="card"><span class="score">${score.normalized}/100</span>
-<span class="pill ${bandClass}">${score.band} RISK</span>
-<span class="muted"> · ${escHtml(report.name || '')} (${escHtml(report.symbol || '')}) · ${escHtml(report.fetchedAt)}</span></div>`;
+<span class="pill ${bandClass}">${escHtml(bandText)} RISK</span>
+<span class="muted"> · ${escHtml(report.name || '')} (${escHtml(report.symbol || '')}) · ${escHtml(report.fetchedAt)}</span>${compNote}</div>`;
   return pageShell(
     `Memo — ${report.name || report.symbol} (${report.symbol})`,
     header + mdToHtml(memoMd),
@@ -93,10 +98,17 @@ export function memoPageHtml(report, score, memoMd) {
 
 export function indexHtml({ generatedAt, peers, rows }) {
   const fmtMed = (v) => (v == null ? 'n/a' : fmtUsd(v));
+  const compCell = (r) => {
+    const c = r.completeness;
+    if (!c) return 'n/a';
+    const miss = c.missing?.length ? ` title="缺失：${escHtml(c.missing.join('、'))}"` : '';
+    return `<span${miss}>${c.available}/${c.total}</span>`;
+  };
   const body = `<h1>Long-Tail Token Leaderboard</h1>
 <p class="muted">Solana watchlist · generated ${escHtml(generatedAt)} · ranked by diligence score (higher = safer on the checks we could run).</p>
 <p class="muted">Peer medians — FDV ${fmtMed(peers?.fdvMedian)} · 24h volume ${fmtMed(peers?.volumeMedian)} · liquidity ${fmtMed(peers?.liquidityMedian)}</p>
-<table><thead><tr><th>#</th><th>Token</th><th>Price</th><th>24h</th><th>Liquidity</th><th>FDV</th><th>Score</th><th>Risk</th></tr></thead><tbody>
+<p class="muted">Risk bands marked （数据不完整） were computed on partial data — see the token's memo for what is missing. The Data column shows completeness (x/5); hover it for the missing groups.</p>
+<table><thead><tr><th>#</th><th>Token</th><th>Price</th><th>24h</th><th>Liquidity</th><th>FDV</th><th>Score</th><th>Risk</th><th>Data</th></tr></thead><tbody>
 ${rows
   .map(
     (r, i) => `<tr><td>${i + 1}</td>
@@ -104,7 +116,8 @@ ${rows
 <td>${fmtPrice(r.priceUsd)}</td><td>${fmtPct(r.priceChange24h)}</td>
 <td>${fmtUsd(r.liquidityUsd)}</td><td>${fmtUsd(r.fdv)}</td>
 <td class="score">${r.score}</td>
-<td><span class="pill ${r.band.toLowerCase()}">${r.band}</span></td></tr>`,
+<td><span class="pill ${r.band.toLowerCase()}">${escHtml(r.bandLabel || r.band)}</span></td>
+<td>${compCell(r)}</td></tr>`,
   )
   .join('\n')}
 </tbody></table>

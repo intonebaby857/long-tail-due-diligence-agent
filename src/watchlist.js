@@ -25,7 +25,7 @@ export async function runWatchlist(watchlistPath, outDir, clients) {
       const score = scoreToken(report);
       results.push({ entry, report, score });
       console.log(
-        `  ${report.symbol} price ${report.priceUsd ?? 'n/a'} · FDV ${report.fdv ?? 'n/a'} · score ${score.normalized} (${score.band})`,
+        `  ${report.symbol} price ${report.priceUsd ?? 'n/a'} · FDV ${report.fdv ?? 'n/a'} · score ${score.normalized} (${score.bandLabel || score.band}) · completeness ${score.completeness?.available ?? '?'}/${score.completeness?.total ?? '?'}`,
       );
     } catch (e) {
       console.log(`  FAILED: ${e.message}`);
@@ -60,6 +60,17 @@ export async function runWatchlist(watchlistPath, outDir, clients) {
       volume24h: r.report.volume24h,
       score: r.score.normalized,
       band: r.score.band,
+      // bandLabel carries the "（数据不完整）" marker when key data is
+      // missing — the leaderboard must not show a plain LOW for a
+      // score computed on partial data.
+      bandLabel: r.score.bandLabel || r.score.band,
+      completeness: r.score.completeness
+        ? {
+            available: r.score.completeness.available,
+            total: r.score.completeness.total,
+            missing: r.score.completeness.missing,
+          }
+        : null,
       flags: r.score.flags.map((f) => f.code),
     });
   }

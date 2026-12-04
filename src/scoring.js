@@ -5,6 +5,14 @@
 // so a missing data point never silently drags the score down.
 // Bands are computed on the normalized 0-100 score.
 //
+// Data completeness is tracked separately over 5 data groups
+// (market data, liquidity, pool age, holder concentration, authorities).
+// Turnover and price stability are derived from market data, so they
+// fold into the market-data group. When a KEY group is missing
+// (liquidity, holders or authorities — the risk-critical ones), the
+// displayed risk band carries a "（数据不完整）" marker so a high
+// normalized score is never misread as a clean bill of health.
+//
 //   Liquidity (25)      top-pool reserve, log scale
 //   Holder concentration (25)  top-10 share, lower is better
 //   Authorities (20)    mint revoked 12 + freeze revoked 8
@@ -27,14 +35,16 @@ export function scoreToken(report, peers = null) {
     add('liquidity', 'Liquidity (top pool reserve)', p, 25, `top-pool reserve $${fmtShort(liq)}`);
   }
 
-  // Holder concentration — 25 (top-10 share includes DEX pool accounts)
+  // Holder concentration — 25 (top-10 share includes DEX pool accounts,
+  // so the share is an UPPER BOUND on insider concentration, not a point
+  // estimate — see the memo's Holder section for the caveat)
   const h = report.holders;
   if (!h?.available) {
     add('holders', 'Holder concentration (top 10)', 0, 25, 'holder data unavailable (public RPC limit)', false);
   } else {
     const s = h.top10SharePct;
     const p = s > 60 ? 0 : s > 50 ? 5 : s > 40 ? 10 : s > 30 ? 15 : s > 20 ? 20 : 25;
-    add('holders', 'Holder concentration (top 10)', p, 25, `top 10 hold ${s.toFixed(1)}% of supply`);
+    add('holders', 'Holder concentration (top 10)', p, 25, `top 10 hold ${s.toFixed(1)}% of supply — upper bound, includes DEX pool accounts`);
   }
 
   // Authorities — 20
@@ -90,6 +100,29 @@ export function scoreToken(report, peers = null) {
   const band =
     normalized >= 75 ? 'LOW' : normalized >= 55 ? 'MEDIUM' : normalized >= 35 ? 'HIGH' : 'EXTREME';
 
+  // ---- Data completeness (5 groups) -----------------------------------
+  // Market data covers price / 24h change / volume / FDV / market cap
+  // (turnover and price stability are derived from it). A group counts
+  // as present only when the underlying fetch actually returned data.
+  const groups = [
+    { key: 'market', label: '市场数据', available: report.priceUsd != null },
+    { key: 'liquidity', label: '流动性', available: liq != null },
+    { key: 'poolAge', label: '池龄', available: age != null },
+    { key: 'holders', label: '持仓集中度', available: !!h?.available },
+    { key: 'authorities', label: '权限', available: !!a?.available },
+  ];
+  const completeness = {
+    available: groups.filter((g) => g.available).length,
+    total: groups.length,
+    missing: groups.filter((g) => !g.available).map((g) => g.label),
+    // Key groups gate the risk reading: without holders, authorities or
+    // liquidity the band must not be read as a clean verdict.
+    keyMissing: ['liquidity', 'holders', 'authorities'].some(
+      (k) => !groups.find((g) => g.key === k)?.available,
+    ),
+  };
+  const bandLabel = completeness.keyMissing ? `${band}（数据不完整）` : band;
+
   const flags = [];
   if (a?.available && !a.mintRevoked) {
     flags.push({ code: 'MINT_AUTHORITY_ACTIVE', text: 'Mint authority is still active — new tokens can be minted.' });
@@ -134,6 +167,8 @@ export function scoreToken(report, peers = null) {
     maxPossible,
     normalized,
     band,
+    bandLabel,
+    completeness,
     components,
     flags,
     valuation,

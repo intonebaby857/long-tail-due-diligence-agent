@@ -27,11 +27,23 @@ export function generateMemo(report, score) {
     `**Links:** [GeckoTerminal](${report.links.geckoterminal})${report.links.coingecko ? ` · [CoinGecko](${report.links.coingecko})` : ''} · [Solscan](${report.links.solscan})`,
   );
   lines.push('');
+  // Data completeness — shown up top so a normalized score is never
+  // read without knowing what it was scored on.
+  const comp = score.completeness;
+  if (comp) {
+    lines.push(
+      `**数据完整度：${comp.available}/${comp.total}**${comp.missing.length ? ` — 缺失：${comp.missing.join('、')}` : ' — 全部数据齐全'}`,
+    );
+    if (comp.keyMissing) {
+      lines.push('> ⚠️ 关键数据缺失，风险等级后带“（数据不完整）”标记：高分不等于低风险，请先看“Data gaps”和缺失项再判断。');
+    }
+    lines.push('');
+  }
   lines.push('---');
   lines.push('');
   lines.push('## Verdict');
   lines.push('');
-  lines.push(`**Diligence score: ${score.normalized}/100 — ${score.band} risk**`);
+  lines.push(`**Diligence score: ${score.normalized}/100 — ${score.bandLabel || score.band} risk**`);
   lines.push(`(scored ${score.total}/${score.maxPossible} on available components)`);
   lines.push('');
   if (score.flags.length) {
@@ -81,8 +93,8 @@ export function generateMemo(report, score) {
   lines.push('## Holder concentration');
   lines.push('');
   if (report.holders?.available) {
-    lines.push(`Top 10 holders own **${report.holders.top10SharePct.toFixed(2)}%** of total supply.`);
-    lines.push(`Source: ${report.sources.holders}. Note: the top holders usually include DEX liquidity-pool accounts, so the share overstates insider concentration.`);
+    lines.push(`Top 10 holders own **${report.holders.top10SharePct.toFixed(2)}%** of total supply — treat this as an **upper bound** on insider concentration.`);
+    lines.push(`Source: ${report.sources.holders}. Note: the top holders usually include DEX liquidity-pool accounts (the pool's own token vaults), so the share overstates insider concentration. Pool accounts are NOT excluded — reliably identifying them needs per-program vault parsing (Raydium / Orca / Meteora each differ), so the memo labels the figure as an upper bound instead of guessing.`);
     lines.push('');
     lines.push('| # | Holder | Amount | Share |');
     lines.push('|---|---|---|---|');
@@ -99,8 +111,10 @@ export function generateMemo(report, score) {
   lines.push('## Security flags (on-chain)');
   lines.push('');
   if (report.authorities?.available) {
-    lines.push(`- **Mint authority:** ${report.authorities.mintRevoked ? 'REVOKED ✅' : `ACTIVE ⚠️ (${shortAddr(report.authorities.mintAuthority, 8)})`}`);
-    lines.push(`- **Freeze authority:** ${report.authorities.freezeRevoked ? 'REVOKED ✅' : `ACTIVE ⚠️ (${shortAddr(report.authorities.freezeAuthority, 8)})`}`);
+    // Authority addresses are printed in full (base58, public on-chain
+    // data) so anyone can verify them on Solscan without re-running.
+    lines.push(`- **Mint authority:** ${report.authorities.mintRevoked ? 'REVOKED ✅' : `ACTIVE ⚠️ (\`${report.authorities.mintAuthority}\`)`}`);
+    lines.push(`- **Freeze authority:** ${report.authorities.freezeRevoked ? 'REVOKED ✅' : `ACTIVE ⚠️ (\`${report.authorities.freezeAuthority}\`)`}`);
     lines.push(`- Source: ${report.sources.authorities}. Parsed directly from the mint account on Solana.`);
   } else {
     lines.push(`**Unavailable:** ${report.authorities?.reason || 'mint account unreadable'}.`);
@@ -115,7 +129,7 @@ export function generateMemo(report, score) {
     lines.push(`| ${c.label} | ${c.available ? `${c.points}/${c.max}` : `n/a (excluded)`} | ${c.detail} |`);
   }
   lines.push('');
-  lines.push(`**Total: ${score.total}/${score.maxPossible} → normalized ${score.normalized}/100 (${score.band} risk)**`);
+  lines.push(`**Total: ${score.total}/${score.maxPossible} → normalized ${score.normalized}/100 (${score.bandLabel || score.band} risk)**`);
   lines.push('');
   lines.push('Risk bands: ≥75 LOW · 55–74 MEDIUM · 35–54 HIGH · <35 EXTREME. The score is a screening signal, not a buy/sell recommendation.');
   lines.push('');

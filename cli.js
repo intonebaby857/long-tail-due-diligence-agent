@@ -92,7 +92,10 @@ async function main() {
   writeFileSync(path.join(memosDir, `${slug}.html`), memoPageHtml(report, score, memo));
 
   console.log(`\n${report.name} (${report.symbol}) — ${report.address}`);
-  console.log(`Score: ${score.normalized}/100 (${score.band} risk) — scored ${score.total}/${score.maxPossible}`);
+  console.log(`Score: ${score.normalized}/100 (${score.bandLabel || score.band} risk) — scored ${score.total}/${score.maxPossible}`);
+  if (score.completeness) {
+    console.log(`Data completeness: ${score.completeness.available}/${score.completeness.total}${score.completeness.missing.length ? ` — missing: ${score.completeness.missing.join(', ')}` : ''}`);
+  }
   for (const f of score.flags) console.log(`  ⚠️ ${f.code}: ${f.text}`);
   if (report.missing.length) {
     console.log('Data gaps:');
