@@ -9,6 +9,14 @@ import { parseMintAuthorities } from './solana.js';
 
 const BASE58_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
+// SPL Token and Token-2022 program ids. A mint account must be owned
+// by one of these (and initialized) for its bytes to parse as a mint —
+// anything else parsed as a mint would produce garbage authorities.
+const TOKEN_PROGRAMS = new Set([
+  'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', // SPL Token
+  'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb', // Token-2022
+]);
+
 function num(v) {
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
@@ -191,7 +199,15 @@ export async function analyzeToken(input, clients) {
   try {
     const mint = await rpc.getMintAccount(address);
     const parsed = mint ? parseMintAuthorities(mint.data) : null;
-    if (parsed) {
+    // A non-mint account (wrong owner, or never initialized) would parse
+    // into garbage authorities — verify it is an initialized SPL Token /
+    // Token-2022 mint before trusting the parsed bytes.
+    if (parsed && (!TOKEN_PROGRAMS.has(mint.owner) || !parsed.initialized)) {
+      report.authorities = {
+        available: false,
+        reason: 'account is not an initialized SPL Token / Token-2022 mint',
+      };
+    } else if (parsed) {
       report.authorities = {
         available: true,
         mintRevoked: !parsed.mintAuthorityPresent,
@@ -215,29 +231,74 @@ export async function analyzeToken(input, clients) {
   await sleep(400);
 
   // ---- On-chain: holder concentration (best effort) --------------------
+  // getLargestAccounts never throws on network failure: it retries 3x
+  // with backoff inside solana.js and returns { unavailable: true,
+  // reason } instead, so no try/catch is needed here — a failed lookup
+  // degrades to "holders data unavailable" rather than killing the run.
   const largest = await rpc.getLargestAccounts(address);
+  // Prefer uiAmountString: the RPC is deprecating uiAmount and some
+  // nodes return null for it. num(null) is 0, so a plain num() call
+  // would silently turn a missing balance into a 0 balance — a 0%
+  // top-10 share that is not real data. holderAmt therefore preserves
+  // null (raw == null -> null) so the all-present check below can
+  // tell a missing balance apart from a real zero balance.
+  const holderAmt = (a) => {
+    const raw = a.uiAmountString ?? a.uiAmount;
+    return raw == null ? null : num(raw);
+  };
+  let top10Amount = 0;
   if (!largest.unavailable && largest.accounts.length && report.totalSupply) {
+    // A null balance in ANY of the top 10 means the sum is incomplete:
+    // adding the rest anyway would understate the share (e.g. 5 of 10
+    // null -> 5% instead of the true share) and award holder points
+    // for a partial picture. All-or-nothing: if any balance is null,
+    // the whole holder group is unavailable (top10Amount stays 0 and
+    // the unavailable branch below takes over).
     const top10 = largest.accounts.slice(0, 10);
-    const top10Amount = top10.reduce((s, a) => s + (num(a.uiAmount) || 0), 0);
+    const amts = top10.map(holderAmt);
+    const allPresent = amts.length > 0 && amts.every((v) => v != null);
+    top10Amount = allPresent ? amts.reduce((s, v) => s + v, 0) : 0;
+  }
+  if (top10Amount > 0) {
+    const top10 = largest.accounts.slice(0, 10);
     report.holders = {
       available: true,
       top10SharePct: (top10Amount / report.totalSupply) * 100,
       top10: top10.map((a) => ({
         address: a.address,
-        uiAmount: num(a.uiAmount),
-        sharePct: ((num(a.uiAmount) || 0) / report.totalSupply) * 100,
+        uiAmount: holderAmt(a),
+        sharePct: ((holderAmt(a) || 0) / report.totalSupply) * 100,
       })),
     };
     report.sources.holders = 'Solana RPC getTokenLargestAccounts + getTokenSupply';
   } else {
+    // Distinguish the cause: if getTokenSupply failed, totalSupply is
+    // empty and the top-10 share cannot be computed even when the
+    // largest-account data itself came back. If the accounts came back
+    // but every balance read as zero, the amounts did not come back
+    // (e.g. uiAmount deprecated to null) — that is missing data, not a
+    // 0% concentration. Reporting either as "no largest-account data
+    // returned" would mislead, so name the real failure instead.
+    const balancesNull =
+      !largest.unavailable && largest.accounts.length > 0 && !!report.totalSupply;
+    const supplyMissing = !report.totalSupply && !largest.unavailable;
+    const reason = largest.unavailable
+      ? largest.reason
+      : balancesNull
+        ? 'largest-account balances unavailable (uiAmount/uiAmountString null), so the top-10 share cannot be computed'
+        : supplyMissing
+          ? 'total supply unavailable (getTokenSupply failed), so the top-10 share cannot be computed'
+          : 'no largest-account data returned';
     report.holders = {
       available: false,
-      reason: largest.unavailable
-        ? largest.reason
-        : 'no largest-account data returned',
+      reason,
     };
     report.missing.push(
-      'Holder concentration unavailable — public RPC restricts getTokenLargestAccounts',
+      balancesNull
+        ? 'Holder concentration unavailable — largest-account balances came back null, so the top-10 share cannot be computed'
+        : supplyMissing
+          ? 'Holder concentration unavailable — total supply lookup (getTokenSupply) failed, so the top-10 share cannot be computed'
+          : 'Holder concentration unavailable — public RPC restricts getTokenLargestAccounts',
     );
   }
 

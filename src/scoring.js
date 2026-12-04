@@ -10,7 +10,7 @@
 // Turnover and price stability are derived from market data, so they
 // fold into the market-data group. When a KEY group is missing
 // (liquidity, holders or authorities — the risk-critical ones), the
-// displayed risk band carries a "（数据不完整）" marker so a high
+// displayed risk band carries an "(INCOMPLETE DATA)" marker so a high
 // normalized score is never misread as a clean bill of health.
 //
 //   Liquidity (25)      top-pool reserve, log scale
@@ -97,19 +97,34 @@ export function scoreToken(report, peers = null) {
   const total = available.reduce((s, c) => s + c.points, 0);
   const maxPossible = available.reduce((s, c) => s + c.max, 0);
   const normalized = maxPossible > 0 ? Math.round((total / maxPossible) * 100) : 0;
-  const band =
+  // `band` is the DISPLAYED risk band: it is capped at MEDIUM below
+  // when key data is missing, so a high normalized score on partial
+  // data never shows as LOW risk. The raw normalized score is unchanged.
+  let band =
     normalized >= 75 ? 'LOW' : normalized >= 55 ? 'MEDIUM' : normalized >= 35 ? 'HIGH' : 'EXTREME';
 
   // ---- Data completeness (5 groups) -----------------------------------
   // Market data covers price / 24h change / volume / FDV / market cap
   // (turnover and price stability are derived from it). A group counts
   // as present only when the underlying fetch actually returned data.
+  // The market group requires price, 24h volume, FDV and 24h change
+  // ALL present: turnover is volume/FDV and price stability is the 24h
+  // change, so if any of those is missing the group is not complete
+  // even though a price alone was returned.
   const groups = [
-    { key: 'market', label: '市场数据', available: report.priceUsd != null },
-    { key: 'liquidity', label: '流动性', available: liq != null },
-    { key: 'poolAge', label: '池龄', available: age != null },
-    { key: 'holders', label: '持仓集中度', available: !!h?.available },
-    { key: 'authorities', label: '权限', available: !!a?.available },
+    {
+      key: 'market',
+      label: 'Market data',
+      available:
+        report.priceUsd != null &&
+        report.volume24h != null &&
+        report.fdv != null &&
+        report.priceChange24h != null,
+    },
+    { key: 'liquidity', label: 'Liquidity', available: liq != null },
+    { key: 'poolAge', label: 'Pool age', available: age != null },
+    { key: 'holders', label: 'Holder concentration', available: !!h?.available },
+    { key: 'authorities', label: 'Authorities', available: !!a?.available },
   ];
   const completeness = {
     available: groups.filter((g) => g.available).length,
@@ -121,7 +136,20 @@ export function scoreToken(report, peers = null) {
       (k) => !groups.find((g) => g.key === k)?.available,
     ),
   };
-  const bandLabel = completeness.keyMissing ? `${band}（数据不完整）` : band;
+  // Cap the band at MEDIUM when key data is missing: a high normalized
+  // score on partial data must not display as LOW risk. The marker is
+  // kept as well, so the display reads e.g. "MEDIUM (INCOMPLETE DATA)".
+  if (completeness.keyMissing && band === 'LOW') band = 'MEDIUM';
+  // Floor the band at HIGH when the mint authority is still active: a
+  // live mint means new tokens can be printed at any time, which is a
+  // first-order risk no amount of pool age or turnover offsets. A token
+  // that would otherwise read LOW or MEDIUM on an open mint shows HIGH
+  // instead (e.g. CAT: 59/100 MEDIUM -> HIGH). Already-HIGH/EXTREME
+  // bands are untouched, and the (INCOMPLETE DATA) marker still applies.
+  if (a?.available && !a.mintRevoked && (band === 'LOW' || band === 'MEDIUM')) {
+    band = 'HIGH';
+  }
+  const bandLabel = completeness.keyMissing ? `${band} (INCOMPLETE DATA)` : band;
 
   const flags = [];
   if (a?.available && !a.mintRevoked) {
