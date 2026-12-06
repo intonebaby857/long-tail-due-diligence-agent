@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Bonk (BONK)
 
 **Network:** Solana · **Mint:** `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
-**Generated:** 2026-12-05T05:33:37.505Z · **Input:** `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
+**Generated:** 2026-12-06T05:12:26.376Z · **Input:** `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263) · [CoinGecko](https://www.coingecko.com/en/coins/bonk) · [Solscan](https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -11,12 +11,12 @@
 
 ## Verdict
 
-**Diligence score: 81/100 — MEDIUM (INCOMPLETE DATA) risk**
-(scored 61/75 on available components)
+**Diligence score: 84/100 — MEDIUM (INCOMPLETE DATA) risk**
+(scored 63/75 on available components)
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Above peer median FDV (FDV 1.57× peer median, 24h volume 1.66× peer median).
+**Valuation vs watchlist peers:** Above peer median FDV (FDV 1.55× peer median, 24h volume 1.38× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.00000177 | [CoinGecko](https://www.coingecko.com/en/coins/bonk) |
-| 24h change | -12.38% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $39.00M | CoinGecko market_data.total_volume.usd |
-| Market cap | $155.69M | CoinGecko market_data.market_cap.usd |
-| FDV | $155.69M | CoinGecko market_data.fully_diluted_valuation.usd |
-| Circulating supply | 87,994,263,093,845 | CoinGecko market_data |
-| Total supply | 87,994,263,093,842 | Solana RPC getTokenSupply |
-| Market-cap rank | #164 | CoinGecko |
-| Top-pool liquidity | $173.92K | GeckoTerminal top pool reserve_in_usd |
+| Price | $0.00000175 | [CoinGecko](https://www.coingecko.com/en/coins/bonk) |
+| 24h change | -0.47% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $27.69M | CoinGecko market_data.total_volume.usd |
+| Market cap | $154.32M | CoinGecko market_data.market_cap.usd |
+| FDV | $154.32M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Circulating supply | 87,994,262,979,493 | CoinGecko market_data |
+| Total supply | 87,994,262,974,493 | Solana RPC getTokenSupply |
+| Market-cap rank | #165 | CoinGecko |
+| Top-pool liquidity | $173.68K | GeckoTerminal top pool reserve_in_usd |
 | Top pool | Bonk / SOL (5zpyut…uyA9) | GeckoTerminal pool detail (Data by CoinGecko API) |
-| Pool age | 218d | pool created 2026-05-01T00:00:04Z |
-| 24h txns (top pool) | 22,272 | GeckoTerminal pool transactions.h24 |
+| Pool age | 219d | pool created 2026-05-01T00:00:04Z |
+| 24h txns (top pool) | 15,517 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,14 +54,14 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 15/25 | top-pool reserve $173.9K |
+| Liquidity (top pool reserve) | 15/25 | top-pool reserve $173.7K |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 218 days old |
-| Turnover (24h volume / FDV) | 10/10 | 24h volume is 25.05% of FDV |
-| Price stability (24h) | 6/10 | 24h change -12.38% |
+| Pool age | 10/10 | top pool is 219 days old |
+| Turnover (24h volume / FDV) | 8/10 | 24h volume is 17.94% of FDV |
+| Price stability (24h) | 10/10 | 24h change -0.47% |
 
-**Total: 61/75 → normalized 81/100 (MEDIUM (INCOMPLETE DATA) risk)**
+**Total: 63/75 → normalized 84/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
 Risk bands: ≥75 LOW · 55–74 MEDIUM · 35–54 HIGH · <35 EXTREME. The score is a screening signal, not a buy/sell recommendation.
 
