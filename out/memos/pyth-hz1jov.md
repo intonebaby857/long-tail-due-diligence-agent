@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Pyth Network (PYTH)
 
 **Network:** Solana · **Mint:** `HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3`
-**Generated:** 2026-12-06T05:13:48.484Z · **Input:** `HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3`
+**Generated:** 2026-12-07T05:38:30.538Z · **Input:** `HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3) · [CoinGecko](https://www.coingecko.com/en/coins/pyth-network) · [Solscan](https://solscan.io/token/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -11,12 +11,12 @@
 
 ## Verdict
 
-**Diligence score: 84/100 — MEDIUM (INCOMPLETE DATA) risk**
-(scored 63/75 on available components)
+**Diligence score: 88/100 — MEDIUM (INCOMPLETE DATA) risk**
+(scored 66/75 on available components)
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 3.99× peer median, 24h volume 1.27× peer median).
+**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 4.05× peer median, 24h volume 1.22× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.039608 | [CoinGecko](https://www.coingecko.com/en/coins/pyth-network) |
-| 24h change | +0.19% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $25.47M | CoinGecko market_data.total_volume.usd |
-| Market cap | $311.92M | CoinGecko market_data.market_cap.usd |
-| FDV | $396.08M | CoinGecko market_data.fully_diluted_valuation.usd |
-| Circulating supply | 7,874,957,740 | CoinGecko market_data |
-| Total supply | 9,999,957,740 | Solana RPC getTokenSupply |
-| Market-cap rank | #115 | CoinGecko |
-| Top-pool liquidity | $240.96K | GeckoTerminal top pool reserve_in_usd |
+| Price | $0.042344 | [CoinGecko](https://www.coingecko.com/en/coins/pyth-network) |
+| 24h change | +6.89% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $15.16M | CoinGecko market_data.total_volume.usd |
+| Market cap | $333.47M | CoinGecko market_data.market_cap.usd |
+| FDV | $423.46M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Circulating supply | 7,874,957,739 | CoinGecko market_data |
+| Total supply | 9,999,957,739 | Solana RPC getTokenSupply |
+| Market-cap rank | #110 | CoinGecko |
+| Top-pool liquidity | $255.37K | GeckoTerminal top pool reserve_in_usd |
 | Top pool | PYTH / SOL 0.25% (9n3dSL…aXaC) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 2.8y | pool created 2024-02-08T02:04:35Z |
-| 24h txns (top pool) | 3,815 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 3,003 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,14 +54,14 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 15/25 | top-pool reserve $241.0K |
+| Liquidity (top pool reserve) | 20/25 | top-pool reserve $255.4K |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 1032 days old |
-| Turnover (24h volume / FDV) | 8/10 | 24h volume is 6.43% of FDV |
-| Price stability (24h) | 10/10 | 24h change +0.19% |
+| Pool age | 10/10 | top pool is 1033 days old |
+| Turnover (24h volume / FDV) | 6/10 | 24h volume is 3.58% of FDV |
+| Price stability (24h) | 10/10 | 24h change +6.89% |
 
-**Total: 63/75 → normalized 84/100 (MEDIUM (INCOMPLETE DATA) risk)**
+**Total: 66/75 → normalized 88/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
 Risk bands: ≥75 LOW · 55–74 MEDIUM · 35–54 HIGH · <35 EXTREME. The score is a screening signal, not a buy/sell recommendation.
 

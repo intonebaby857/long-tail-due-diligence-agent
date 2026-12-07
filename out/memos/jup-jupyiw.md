@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Jupiter (JUP)
 
 **Network:** Solana · **Mint:** `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`
-**Generated:** 2026-12-06T05:15:12.467Z · **Input:** `JUP`
+**Generated:** 2026-12-07T05:39:53.662Z · **Input:** `JUP`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN) · [CoinGecko](https://www.coingecko.com/en/coins/jupiter-exchange-solana) · [Solscan](https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -11,12 +11,12 @@
 
 ## Verdict
 
-**Diligence score: 95/100 — MEDIUM (INCOMPLETE DATA) risk**
-(scored 71/75 on available components)
+**Diligence score: 89/100 — MEDIUM (INCOMPLETE DATA) risk**
+(scored 67/75 on available components)
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 13.37× peer median, 24h volume 2.76× peer median).
+**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 14.15× peer median, 24h volume 4.51× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.193779 | [CoinGecko](https://www.coingecko.com/en/coins/jupiter-exchange-solana) |
-| 24h change | +1.53% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $55.62M | CoinGecko market_data.total_volume.usd |
-| Market cap | $642.00M | CoinGecko market_data.market_cap.usd |
-| FDV | $1.33B | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $0.215265 | [CoinGecko](https://www.coingecko.com/en/coins/jupiter-exchange-solana) |
+| 24h change | +11.26% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $55.88M | CoinGecko market_data.total_volume.usd |
+| Market cap | $715.15M | CoinGecko market_data.market_cap.usd |
+| FDV | $1.48B | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 3,319,369,204 | CoinGecko market_data |
 | Total supply | 6,861,485,378 | Solana RPC getTokenSupply |
-| Market-cap rank | #79 | CoinGecko |
-| Top-pool liquidity | $1.35M | GeckoTerminal top pool reserve_in_usd |
+| Market-cap rank | #80 | CoinGecko |
+| Top-pool liquidity | $1.46M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | JUP / SOL (C8Gr6A…NNwg) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 2.7y | pool created 2024-03-19T03:11:43Z |
-| 24h txns (top pool) | 2,034 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 2,051 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,14 +54,14 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $1.35M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $1.46M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 992 days old |
-| Turnover (24h volume / FDV) | 6/10 | 24h volume is 4.19% of FDV |
-| Price stability (24h) | 10/10 | 24h change +1.53% |
+| Pool age | 10/10 | top pool is 993 days old |
+| Turnover (24h volume / FDV) | 6/10 | 24h volume is 3.78% of FDV |
+| Price stability (24h) | 6/10 | 24h change +11.26% |
 
-**Total: 71/75 → normalized 95/100 (MEDIUM (INCOMPLETE DATA) risk)**
+**Total: 67/75 → normalized 89/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
 Risk bands: ≥75 LOW · 55–74 MEDIUM · 35–54 HIGH · <35 EXTREME. The score is a screening signal, not a buy/sell recommendation.
 
