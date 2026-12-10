@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Raydium (RAY)
 
 **Network:** Solana · **Mint:** `4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R`
-**Generated:** 2026-12-09T08:58:54.866Z · **Input:** `4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R`
+**Generated:** 2026-12-10T12:27:32.971Z · **Input:** `4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R) · [CoinGecko](https://www.coingecko.com/en/coins/raydium) · [Solscan](https://solscan.io/token/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 6.73× peer median, 24h volume 1.27× peer median).
+**Valuation vs watchlist peers:** Richly valued vs watchlist peers (FDV 6.71× peer median, 24h volume 1.53× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -25,17 +25,17 @@
 | Metric | Value | Source |
 |---|---|---|
 | Price | $1.1900 | [CoinGecko](https://www.coingecko.com/en/coins/raydium) |
-| 24h change | -1.52% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $12.68M | CoinGecko market_data.total_volume.usd |
-| Market cap | $320.29M | CoinGecko market_data.market_cap.usd |
-| FDV | $658.46M | CoinGecko market_data.fully_diluted_valuation.usd |
+| 24h change | +0.89% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $15.95M | CoinGecko market_data.total_volume.usd |
+| Market cap | $320.07M | CoinGecko market_data.market_cap.usd |
+| FDV | $658.01M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 269,963,496 | CoinGecko market_data |
 | Total supply | 554,997,243 | Solana RPC getTokenSupply |
 | Market-cap rank | #113 | CoinGecko |
-| Top-pool liquidity | $5.30M | GeckoTerminal top pool reserve_in_usd |
+| Top-pool liquidity | $5.32M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | RAY / USDC (6UmmUi…o1mg) | GeckoTerminal pool detail (Data by CoinGecko API) |
-| Pool age | 222d | pool created 2026-05-01T00:00:01Z |
-| 24h txns (top pool) | 2,841 | GeckoTerminal pool transactions.h24 |
+| Pool age | 224d | pool created 2026-05-01T00:00:01Z |
+| 24h txns (top pool) | 3,210 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $5.30M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $5.32M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 222 days old |
-| Turnover (24h volume / FDV) | 6/10 | 24h volume is 1.93% of FDV |
-| Price stability (24h) | 10/10 | 24h change -1.52% |
+| Pool age | 10/10 | top pool is 224 days old |
+| Turnover (24h volume / FDV) | 6/10 | 24h volume is 2.42% of FDV |
+| Price stability (24h) | 10/10 | 24h change +0.89% |
 
 **Total: 71/75 → normalized 95/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
