@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-13T11:10:59.056Z",
+  "generatedAt": "2026-12-14T11:59:41.494Z",
   "watchlist": "Solana long-tail sample watchlist (10 tokens)",
   "peers": {
-    "fdvMedian": 140021717.1047755,
-    "volumeMedian": 7330798.5,
-    "liquidityMedian": 1658696.71755
+    "fdvMedian": 55243081.9954834,
+    "volumeMedian": 4856890.5,
+    "liquidityMedian": 3541077.9192500003
   },
   "rows": [
     {
@@ -12,11 +12,11 @@
       "name": "Popcat",
       "symbol": "POPCAT",
       "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
-      "priceUsd": 0.02429732,
-      "priceChange24h": -0.54929,
-      "liquidityUsd": 1945981.852,
-      "fdv": 23808440,
-      "volume24h": 2611605,
+      "priceUsd": 0.02408962,
+      "priceChange24h": -1.14329,
+      "liquidityUsd": 1934249.0242,
+      "fdv": 23607795,
+      "volume24h": 3137371,
       "score": 97,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
@@ -34,11 +34,11 @@
       "name": "cat in a dogs world",
       "symbol": "MEW",
       "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
-      "priceUsd": 0.00025507,
-      "priceChange24h": -1.21099,
-      "liquidityUsd": 5159264.5654,
-      "fdv": 22659984,
-      "volume24h": 1582969,
+      "priceUsd": 0.0002534,
+      "priceChange24h": -0.79703,
+      "liquidityUsd": 5140087.0348,
+      "fdv": 22524121,
+      "volume24h": 1245499,
       "score": 97,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
@@ -56,11 +56,11 @@
       "name": "Raydium",
       "symbol": "RAY",
       "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-      "priceUsd": 1.12,
-      "priceChange24h": -1.2399,
-      "liquidityUsd": 5178539.7215,
-      "fdv": 620278395,
-      "volume24h": 11228962,
+      "priceUsd": 1.1,
+      "priceChange24h": -0.73215,
+      "liquidityUsd": 5140432.1585,
+      "fdv": 612794484,
+      "volume24h": 9285343,
       "score": 95,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
@@ -74,15 +74,15 @@
       "flags": []
     },
     {
-      "slug": "jup-jupyiw",
-      "name": "Jupiter",
-      "symbol": "JUP",
-      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-      "priceUsd": 0.203843,
-      "priceChange24h": 5.64356,
-      "liquidityUsd": 1371411.5831,
-      "fdv": 1398287150,
-      "volume24h": 45932789,
+      "slug": "bome-ukhh6c",
+      "name": "BOOK OF MEME",
+      "symbol": "BOME",
+      "address": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "priceUsd": 0.0004097877146,
+      "priceChange24h": -2.29,
+      "liquidityUsd": 8014722.9724,
+      "fdv": 28220760.1568454,
+      "volume24h": 343076.954792443,
       "score": 95,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
@@ -100,34 +100,12 @@
       "name": "dogwifhat",
       "symbol": "$WIF",
       "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-      "priceUsd": 0.1139292484,
-      "priceChange24h": 1.76,
-      "liquidityUsd": 3241490.7354,
-      "fdv": 113796660.209551,
-      "volume24h": 175879.326767809,
+      "priceUsd": 0.1123916889,
+      "priceChange24h": -0.94,
+      "liquidityUsd": 3219260.143,
+      "fdv": 112260890.085064,
+      "volume24h": 126183.110865711,
       "score": 91,
-      "band": "MEDIUM",
-      "bandLabel": "MEDIUM (INCOMPLETE DATA)",
-      "completeness": {
-        "available": 4,
-        "total": 5,
-        "missing": [
-          "Holder concentration"
-        ]
-      },
-      "flags": []
-    },
-    {
-      "slug": "bonk-dezxaz",
-      "name": "Bonk",
-      "symbol": "BONK",
-      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-      "priceUsd": 0.00000189,
-      "priceChange24h": 0.12699,
-      "liquidityUsd": 181036.5735,
-      "fdv": 166246774,
-      "volume24h": 10273535,
-      "score": 84,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
       "completeness": {
@@ -144,12 +122,56 @@
       "name": "Pyth Network",
       "symbol": "PYTH",
       "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-      "priceUsd": 0.04146068,
-      "priceChange24h": 0.24827,
-      "liquidityUsd": 251041.7053,
-      "fdv": 414300829,
-      "volume24h": 7294886,
-      "score": 81,
+      "priceUsd": 0.04178721,
+      "priceChange24h": 1.14372,
+      "liquidityUsd": 253036.7816,
+      "fdv": 418163855,
+      "volume24h": 8817591,
+      "score": 88,
+      "band": "MEDIUM",
+      "bandLabel": "MEDIUM (INCOMPLETE DATA)",
+      "completeness": {
+        "available": 4,
+        "total": 5,
+        "missing": [
+          "Holder concentration"
+        ]
+      },
+      "flags": []
+    },
+    {
+      "slug": "slerf-7bgbvy",
+      "name": "Slerf [OLD]",
+      "symbol": "SLERF",
+      "address": "7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3",
+      "priceUsd": 0.01124081,
+      "priceChange24h": -0.29671,
+      "liquidityUsd": 9749777.8617,
+      "fdv": 5620378,
+      "volume24h": 31.95,
+      "score": 87,
+      "band": "MEDIUM",
+      "bandLabel": "MEDIUM (INCOMPLETE DATA)",
+      "completeness": {
+        "available": 4,
+        "total": 5,
+        "missing": [
+          "Holder concentration"
+        ]
+      },
+      "flags": []
+    },
+    {
+      "slug": "bonk-dezxaz",
+      "name": "Bonk",
+      "symbol": "BONK",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "priceUsd": 0.00000187,
+      "priceChange24h": -0.99403,
+      "liquidityUsd": 180004.8972,
+      "fdv": 164362695,
+      "volume24h": 12258993,
+      "score": 84,
       "band": "MEDIUM",
       "bandLabel": "MEDIUM (INCOMPLETE DATA)",
       "completeness": {
@@ -166,11 +188,11 @@
       "name": "Orca",
       "symbol": "ORCA",
       "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
-      "priceUsd": 1.044,
-      "priceChange24h": 3.35969,
-      "liquidityUsd": 355209.9214,
-      "fdv": 78298867,
-      "volume24h": 7366711,
+      "priceUsd": 0.979222,
+      "priceChange24h": -4.50135,
+      "liquidityUsd": 343092.5656,
+      "fdv": 73431443,
+      "volume24h": 6576410,
       "score": 75,
       "band": "HIGH",
       "bandLabel": "HIGH (INCOMPLETE DATA)",
@@ -184,16 +206,32 @@
       "flags": [
         "MINT_AUTHORITY_ACTIVE"
       ]
-    }
-  ],
-  "failed": [
-    {
-      "input": "BOME",
-      "error": "CoinGecko search: HTTP 429"
     },
     {
-      "input": "SLERF",
-      "error": "CoinGecko search: HTTP 429"
+      "slug": "jupusd-juprjz",
+      "name": "Jupiter USD",
+      "symbol": "JUPUSD",
+      "address": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "priceUsd": 0.9988891187,
+      "priceChange24h": 0.03,
+      "liquidityUsd": 3862895.6955,
+      "fdv": 37054720.9909668,
+      "volume24h": 8807824.84657039,
+      "score": 73,
+      "band": "HIGH",
+      "bandLabel": "HIGH (INCOMPLETE DATA)",
+      "completeness": {
+        "available": 4,
+        "total": 5,
+        "missing": [
+          "Holder concentration"
+        ]
+      },
+      "flags": [
+        "MINT_AUTHORITY_ACTIVE",
+        "FREEZE_AUTHORITY_ACTIVE"
+      ]
     }
-  ]
+  ],
+  "failed": []
 }

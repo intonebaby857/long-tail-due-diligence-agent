@@ -1,7 +1,7 @@
 # Due-Diligence Memo — dogwifhat ($WIF)
 
 **Network:** Solana · **Mint:** `EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm`
-**Generated:** 2026-12-13T11:08:42.697Z · **Input:** `WIF`
+**Generated:** 2026-12-14T11:56:31.783Z · **Input:** `WIF`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm) · [CoinGecko](https://www.coingecko.com/en/coins/dogwifcoin) · [Solscan](https://solscan.io/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** In line with peer median FDV (FDV 0.81× peer median, 24h volume 0.02× peer median).
+**Valuation vs watchlist peers:** Above peer median FDV (FDV 2.03× peer median, 24h volume 0.03× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.113929 | [CoinGecko](https://www.coingecko.com/en/coins/dogwifcoin) |
-| 24h change | +1.76% | DexScreener pair priceChange.h24 (fallback) |
-| 24h volume | $175.88K | GeckoTerminal token volume_usd.h24 |
-| Market cap | $113.81M | GeckoTerminal token market_cap_usd |
-| FDV | $113.80M | GeckoTerminal token fdv_usd |
+| Price | $0.112392 | [CoinGecko](https://www.coingecko.com/en/coins/dogwifcoin) |
+| 24h change | -0.94% | DexScreener pair priceChange.h24 (fallback) |
+| 24h volume | $126.18K | GeckoTerminal token volume_usd.h24 |
+| Market cap | $112.27M | GeckoTerminal token market_cap_usd |
+| FDV | $112.26M | GeckoTerminal token fdv_usd |
 | Circulating supply | n/a | CoinGecko market_data |
-| Total supply | 998,836,223 | Solana RPC getTokenSupply |
+| Total supply | 998,836,217 | Solana RPC getTokenSupply |
 | Market-cap rank | n/a | CoinGecko |
-| Top-pool liquidity | $3.24M | GeckoTerminal top pool reserve_in_usd |
+| Top-pool liquidity | $3.22M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | $WIF / SOL (EP2ib6…eyMx) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 3.1y | pool created 2023-11-20T20:10:04Z |
-| 24h txns (top pool) | 1,088 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 925 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $3.24M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $3.22M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 1119 days old |
-| Turnover (24h volume / FDV) | 3/10 | 24h volume is 0.15% of FDV |
-| Price stability (24h) | 10/10 | 24h change +1.76% |
+| Pool age | 10/10 | top pool is 1120 days old |
+| Turnover (24h volume / FDV) | 3/10 | 24h volume is 0.11% of FDV |
+| Price stability (24h) | 10/10 | 24h change -0.94% |
 
 **Total: 68/75 → normalized 91/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
