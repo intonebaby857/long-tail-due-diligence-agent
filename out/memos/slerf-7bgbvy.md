@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Slerf [OLD] (SLERF)
 
 **Network:** Solana · **Mint:** `7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3`
-**Generated:** 2026-12-14T11:59:12.855Z · **Input:** `SLERF`
+**Generated:** 2026-12-15T17:57:04.063Z · **Input:** `SLERF`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3) · [CoinGecko](https://www.coingecko.com/en/coins/slerf) · [Solscan](https://solscan.io/token/7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.10× peer median, 24h volume 0.00× peer median).
+**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.06× peer median, 24h volume 0.00× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.011241 | [CoinGecko](https://www.coingecko.com/en/coins/slerf) |
-| 24h change | -0.30% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $31.95 | CoinGecko market_data.total_volume.usd |
-| Market cap | $5.62M | CoinGecko market_data.market_cap.usd |
-| FDV | $5.62M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $0.010844 | [CoinGecko](https://www.coingecko.com/en/coins/slerf) |
+| 24h change | -2.77% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $192.28 | CoinGecko market_data.total_volume.usd |
+| Market cap | $5.42M | CoinGecko market_data.market_cap.usd |
+| FDV | $5.42M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 499,997,751 | CoinGecko market_data |
-| Total supply | 499,984,741 | Solana RPC getTokenSupply |
+| Total supply | 499,983,849 | Solana RPC getTokenSupply |
 | Market-cap rank | #1375 | CoinGecko |
-| Top-pool liquidity | $9.75M | GeckoTerminal top pool reserve_in_usd |
+| Top-pool liquidity | $9.47M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | SLERF / SOL (AgFnRL…YTYc) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 2.7y | pool created 2024-03-18T06:54:00Z |
-| 24h txns (top pool) | 17 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 43 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $9.75M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $9.47M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 1001 days old |
+| Pool age | 10/10 | top pool is 1002 days old |
 | Turnover (24h volume / FDV) | 0/10 | 24h volume is 0.00% of FDV |
-| Price stability (24h) | 10/10 | 24h change -0.30% |
+| Price stability (24h) | 10/10 | 24h change -2.77% |
 
 **Total: 65/75 → normalized 87/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
