@@ -1,7 +1,7 @@
 # Due-Diligence Memo — cat in a dogs world (MEW)
 
 **Network:** Solana · **Mint:** `MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5`
-**Generated:** 2026-12-16T10:48:10.932Z · **Input:** `MEW`
+**Generated:** 2026-12-17T04:13:31.772Z · **Input:** `MEW`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5) · [CoinGecko](https://www.coingecko.com/en/coins/cat-in-a-dogs-world) · [Solscan](https://solscan.io/token/MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.25× peer median, 24h volume 0.15× peer median).
+**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.26× peer median, 24h volume 0.14× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.000247 | [CoinGecko](https://www.coingecko.com/en/coins/cat-in-a-dogs-world) |
-| 24h change | -0.12% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $1.62M | CoinGecko market_data.total_volume.usd |
-| Market cap | $21.96M | CoinGecko market_data.market_cap.usd |
-| FDV | $21.96M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $0.000251 | [CoinGecko](https://www.coingecko.com/en/coins/cat-in-a-dogs-world) |
+| 24h change | +0.05% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $1.41M | CoinGecko market_data.total_volume.usd |
+| Market cap | $22.35M | CoinGecko market_data.market_cap.usd |
+| FDV | $22.35M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 88,888,888,889 | CoinGecko market_data |
-| Total supply | 88,885,368,074 | Solana RPC getTokenSupply |
-| Market-cap rank | #649 | CoinGecko |
-| Top-pool liquidity | $4.99M | GeckoTerminal top pool reserve_in_usd |
+| Total supply | 88,885,368,072 | Solana RPC getTokenSupply |
+| Market-cap rank | #653 | CoinGecko |
+| Top-pool liquidity | $5.05M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | MEW / SOL (879F69…ebce) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 2.7y | pool created 2024-03-26T05:26:00Z |
-| 24h txns (top pool) | 1,465 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 1,078 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $4.99M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $5.05M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 995 days old |
-| Turnover (24h volume / FDV) | 8/10 | 24h volume is 7.39% of FDV |
-| Price stability (24h) | 10/10 | 24h change -0.12% |
+| Pool age | 10/10 | top pool is 996 days old |
+| Turnover (24h volume / FDV) | 8/10 | 24h volume is 6.33% of FDV |
+| Price stability (24h) | 10/10 | 24h change +0.05% |
 
 **Total: 73/75 → normalized 97/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
