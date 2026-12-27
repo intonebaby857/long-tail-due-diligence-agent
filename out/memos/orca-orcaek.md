@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Orca (ORCA)
 
 **Network:** Solana · **Mint:** `orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE`
-**Generated:** 2026-12-26T04:04:08.169Z · **Input:** `orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE`
+**Generated:** 2026-12-27T03:47:13.460Z · **Input:** `orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE) · [CoinGecko](https://www.coingecko.com/en/coins/orca) · [Solscan](https://solscan.io/token/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -11,14 +11,14 @@
 
 ## Verdict
 
-**Diligence score: 75/100 — HIGH (INCOMPLETE DATA) risk**
-(scored 56/75 on available components)
+**Diligence score: 77/100 — HIGH (INCOMPLETE DATA) risk**
+(scored 58/75 on available components)
 
 **Red flags:**
 
 - ⚠️ **MINT_AUTHORITY_ACTIVE** — Mint authority is still active — new tokens can be minted.
 
-**Valuation vs watchlist peers:** In line with peer median FDV (FDV 0.81× peer median, 24h volume 1.24× peer median).
+**Valuation vs watchlist peers:** In line with peer median FDV (FDV 0.82× peer median, 24h volume 4.28× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -26,18 +26,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $1.0450 | [CoinGecko](https://www.coingecko.com/en/coins/orca) |
-| 24h change | +6.48% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $13.43M | CoinGecko market_data.total_volume.usd |
-| Market cap | $63.51M | CoinGecko market_data.market_cap.usd |
-| FDV | $78.34M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $1.0360 | [CoinGecko](https://www.coingecko.com/en/coins/orca) |
+| 24h change | +0.45% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $33.11M | CoinGecko market_data.total_volume.usd |
+| Market cap | $63.01M | CoinGecko market_data.market_cap.usd |
+| FDV | $77.73M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 60,798,724 | CoinGecko market_data |
 | Total supply | 74,999,492 | Solana RPC getTokenSupply |
 | Market-cap rank | #319 | CoinGecko |
-| Top-pool liquidity | $435.49K | GeckoTerminal top pool reserve_in_usd |
+| Top-pool liquidity | $478.67K | GeckoTerminal top pool reserve_in_usd |
 | Top pool | ORCA / SOL (Hxw77h…p1mG) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 3.0y | pool created 2024-01-04T20:53:02Z |
-| 24h txns (top pool) | 7,812 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 22,677 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -56,14 +56,14 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 20/25 | top-pool reserve $435.5K |
+| Liquidity (top pool reserve) | 20/25 | top-pool reserve $478.7K |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 8/20 | mint ACTIVE (+0), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 1086 days old |
-| Turnover (24h volume / FDV) | 8/10 | 24h volume is 17.14% of FDV |
-| Price stability (24h) | 10/10 | 24h change +6.48% |
+| Pool age | 10/10 | top pool is 1087 days old |
+| Turnover (24h volume / FDV) | 10/10 | 24h volume is 42.60% of FDV |
+| Price stability (24h) | 10/10 | 24h change +0.45% |
 
-**Total: 56/75 → normalized 75/100 (HIGH (INCOMPLETE DATA) risk)**
+**Total: 58/75 → normalized 77/100 (HIGH (INCOMPLETE DATA) risk)**
 
 Risk bands: ≥75 LOW · 55–74 MEDIUM · 35–54 HIGH · <35 EXTREME. The score is a screening signal, not a buy/sell recommendation.
 
