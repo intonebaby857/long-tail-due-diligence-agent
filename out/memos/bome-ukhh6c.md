@@ -1,7 +1,7 @@
 # Due-Diligence Memo — BOOK OF MEME (BOME)
 
 **Network:** Solana · **Mint:** `ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82`
-**Generated:** 2026-12-30T04:33:05.841Z · **Input:** `BOME`
+**Generated:** 2026-12-31T04:42:01.185Z · **Input:** `BOME`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82) · [CoinGecko](https://www.coingecko.com/en/coins/book-of-meme) · [Solscan](https://solscan.io/token/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.32× peer median, 24h volume 1.29× peer median).
+**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.32× peer median, 24h volume 0.45× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.000453 | [CoinGecko](https://www.coingecko.com/en/coins/book-of-meme) |
-| 24h change | +9.39% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $14.45M | CoinGecko market_data.total_volume.usd |
-| Market cap | $31.27M | CoinGecko market_data.market_cap.usd |
-| FDV | $31.27M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $0.000457 | [CoinGecko](https://www.coingecko.com/en/coins/book-of-meme) |
+| 24h change | +0.80% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $7.18M | CoinGecko market_data.total_volume.usd |
+| Market cap | $31.57M | CoinGecko market_data.market_cap.usd |
+| FDV | $31.57M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 68,999,659,569 | CoinGecko market_data |
 | Total supply | 68,866,773,797 | Solana RPC getTokenSupply |
 | Market-cap rank | #505 | CoinGecko |
-| Top-pool liquidity | $8.62M | GeckoTerminal top pool reserve_in_usd |
+| Top-pool liquidity | $8.80M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | BOME / SOL (DSUvc5…srmt) | GeckoTerminal pool detail (Data by CoinGecko API) |
-| Pool age | 243d | pool created 2026-05-01T00:03:46Z |
-| 24h txns (top pool) | 9,251 | GeckoTerminal pool transactions.h24 |
+| Pool age | 244d | pool created 2026-05-01T00:03:46Z |
+| 24h txns (top pool) | 4,415 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $8.62M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $8.80M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 243 days old |
-| Turnover (24h volume / FDV) | 10/10 | 24h volume is 46.20% of FDV |
-| Price stability (24h) | 10/10 | 24h change +9.39% |
+| Pool age | 10/10 | top pool is 244 days old |
+| Turnover (24h volume / FDV) | 10/10 | 24h volume is 22.76% of FDV |
+| Price stability (24h) | 10/10 | 24h change +0.80% |
 
 **Total: 75/75 → normalized 100/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
