@@ -1,7 +1,7 @@
 # Due-Diligence Memo — Popcat (POPCAT)
 
 **Network:** Solana · **Mint:** `7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr`
-**Generated:** 2027-01-01T04:54:19.106Z · **Input:** `7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr`
+**Generated:** 2027-01-02T04:25:05.648Z · **Input:** `7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr`
 **Links:** [GeckoTerminal](https://www.geckoterminal.com/solana/tokens/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr) · [CoinGecko](https://www.coingecko.com/en/coins/popcat) · [Solscan](https://solscan.io/token/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr)
 
 **数据完整度：4/5** — 缺失：Holder concentration
@@ -16,7 +16,7 @@
 
 **Red flags:** none detected from available data.
 
-**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.26× peer median, 24h volume 1.05× peer median).
+**Valuation vs watchlist peers:** Below peer median FDV (FDV 0.32× peer median, 24h volume 1.78× peer median).
 
 > This memo is automated research, not financial advice. Figures are a snapshot at generation time.
 
@@ -24,18 +24,18 @@
 
 | Metric | Value | Source |
 |---|---|---|
-| Price | $0.025622 | [CoinGecko](https://www.coingecko.com/en/coins/popcat) |
-| 24h change | -14.56% | CoinGecko market_data.price_change_percentage_24h |
-| 24h volume | $12.90M | CoinGecko market_data.total_volume.usd |
-| Market cap | $25.11M | CoinGecko market_data.market_cap.usd |
-| FDV | $25.11M | CoinGecko market_data.fully_diluted_valuation.usd |
+| Price | $0.029289 | [CoinGecko](https://www.coingecko.com/en/coins/popcat) |
+| 24h change | +13.11% | CoinGecko market_data.price_change_percentage_24h |
+| 24h volume | $18.78M | CoinGecko market_data.total_volume.usd |
+| Market cap | $28.70M | CoinGecko market_data.market_cap.usd |
+| FDV | $28.70M | CoinGecko market_data.fully_diluted_valuation.usd |
 | Circulating supply | 979,978,670 | CoinGecko market_data |
-| Total supply | 979,929,683 | Solana RPC getTokenSupply |
-| Market-cap rank | #598 | CoinGecko |
-| Top-pool liquidity | $2.05M | GeckoTerminal top pool reserve_in_usd |
+| Total supply | 979,929,682 | Solana RPC getTokenSupply |
+| Market-cap rank | #520 | CoinGecko |
+| Top-pool liquidity | $2.17M | GeckoTerminal top pool reserve_in_usd |
 | Top pool | POPCAT / SOL (FRhB8L…LLMo) | GeckoTerminal pool detail (Data by CoinGecko API) |
 | Pool age | 3.1y | pool created 2023-12-12T22:00:11Z |
-| 24h txns (top pool) | 7,069 | GeckoTerminal pool transactions.h24 |
+| 24h txns (top pool) | 11,394 | GeckoTerminal pool transactions.h24 |
 
 *Data by CoinGecko API.*
 
@@ -54,12 +54,12 @@ The public Solana RPC rate-limits `getTokenLargestAccounts`; the holder componen
 
 | Component | Points | Detail |
 |---|---|---|
-| Liquidity (top pool reserve) | 25/25 | top-pool reserve $2.05M |
+| Liquidity (top pool reserve) | 25/25 | top-pool reserve $2.17M |
 | Holder concentration (top 10) | n/a (excluded) | holder data unavailable (public RPC limit) |
 | Mint / freeze authorities | 20/20 | mint revoked (+12), freeze revoked (+8) |
-| Pool age | 10/10 | top pool is 1115 days old |
-| Turnover (24h volume / FDV) | 10/10 | 24h volume is 51.38% of FDV |
-| Price stability (24h) | 6/10 | 24h change -14.56% |
+| Pool age | 10/10 | top pool is 1116 days old |
+| Turnover (24h volume / FDV) | 10/10 | 24h volume is 65.42% of FDV |
+| Price stability (24h) | 6/10 | 24h change +13.11% |
 
 **Total: 71/75 → normalized 95/100 (MEDIUM (INCOMPLETE DATA) risk)**
 
